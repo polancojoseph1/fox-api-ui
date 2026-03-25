@@ -6,11 +6,11 @@ function App() {
   let [modalUrl, setModalUrl] = useState("");
 
   function Nav() {
-    return (<div className="nav"></div>)
+    return (<div className="nav"><h1>Fox Gallery</h1></div>)
   }
 
   function Main() {
-    let rows = new Array(6).fill(<Row />).map((e, i) => <Row count={ i }/>);
+    let rows = new Array(6).fill(null).map((e, i) => <Row key={`row-${i}`} count={ i }/>);
     return (<div className="main">
       { rows }
     </div>)
@@ -19,7 +19,10 @@ function App() {
   function Row(props) {
     let { count } = props;
 
-    let images = new Array(3).fill(<Image />).map((e, i) => <Image count={(i + 1) + (count * 3)} />);
+    let images = new Array(3).fill(null).map((e, i) => {
+      let imageCount = (i + 1) + (count * 3);
+      return <Image key={`image-${imageCount}`} count={imageCount} />;
+    });
     
     return (<div className="row">
       {images}
